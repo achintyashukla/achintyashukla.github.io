@@ -264,3 +264,59 @@ input:focus,textarea:focus{outline:2px solid var(--a);outline-offset:1px}
 @media (max-width:480px){.diff{font-size:1rem}.project{padding:18px}}
 .nav ul a[aria-current]{color:var(--text);background:var(--card)}
 .chip[aria-pressed=true]{background:var(--a);color:#fff;border-color:var(--a)}
+
+/* ---- case-study viewer ---- */
+.project{cursor:pointer;position:relative}
+.project:hover,.project:focus-visible{transform:translateY(-4px);border-color:var(--a);box-shadow:0 18px 44px rgba(99,102,241,.22)}
+.open-hint{margin:auto 0 0;padding-top:12px;display:flex;align-items:center;justify-content:space-between;color:var(--b);font-weight:600;font-size:.95rem;border-top:1px solid var(--border)}
+.open-hint svg{transition:transform .2s;opacity:.8}
+.project:hover .open-hint svg,.project:focus-visible .open-hint svg{transform:translateX(4px);opacity:1}
+.project:after{content:"";position:absolute;top:18px;right:18px;width:8px;height:8px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);opacity:.5;transition:.2s}
+.project:hover:after{opacity:1;border-color:var(--a);transform:translate(2px,-2px)}
+.case-content{display:none}
+.case-dialog{border:0;padding:0;background:transparent;color:var(--text);width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;overflow:hidden}
+.case-dialog[open]{display:grid;place-items:center;padding:16px}
+.case-dialog::backdrop{background:rgba(6,10,24,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.case-panel{width:min(760px,100%);max-height:min(88dvh,820px);display:flex;flex-direction:column;border-radius:28px;background:var(--bg2);border:1px solid var(--border);box-shadow:0 30px 90px rgba(0,0,0,.45);overflow:hidden;will-change:transform}
+.case-bar{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.case-count{font:.8rem monospace;color:var(--muted)}
+.case-step{margin-left:auto;display:flex;gap:8px}
+.case-body{padding:24px 28px 32px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.case-body h3{font-size:clamp(1.5rem,4vw,2rem)}
+.case-body .tags{display:flex;flex-wrap:wrap;gap:6px}
+.case-detail dl{margin:14px 0 0;display:grid;gap:12px}
+.case-detail dt{font:600 .75rem monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.case-detail dd{margin:0 0 6px;color:var(--muted);font-size:1rem;max-width:62ch}
+.case-detail .code{margin-top:6px}
+@media (max-width:600px){
+  .case-dialog[open]{padding:0}
+  .case-panel{width:100%;max-height:100dvh;height:100dvh;border-radius:0}
+  .case-body{padding:20px 20px 40px}
+}
+
+/* ---- clickable hints on architecture nodes ---- */
+.node{cursor:pointer;position:relative}
+.node:after{content:"";position:absolute;top:12px;right:12px;width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);opacity:.45;transition:.2s}
+.node:hover:after,.node:focus-visible:after{opacity:1;border-color:var(--a);transform:translate(2px,-2px)}
+.node.active:after{opacity:1;border-color:var(--a)}
+.node:hover{transform:translateY(-3px)}
+.arch-hint{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}
+/* one-time gentle pulse on the BigQuery node until the visitor tries one */
+.arch:not(.explored) .node[data-k=stream]{animation:nudge 2.6s ease-in-out 1.2s 3}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,0)}50%{box-shadow:0 0 0 6px rgba(99,102,241,.22)}}
+.arch.explored .arch-hint{opacity:.55}
+@media (max-width:860px){.arch-hint{display:none}}
+
+/* contact link icons */
+.links a{display:inline-flex;align-items:center;gap:12px}
+.links .ico{flex:none;width:22px;height:22px;padding:0;color:var(--b);transition:transform .2s}
+.links a:hover .ico,.links a:focus-visible .ico{transform:scale(1.12)}
+.links a span{border-bottom:1px solid transparent;transition:border-color .2s}
+.links a:hover span{border-color:var(--b)}
+.links a{border-bottom:0}
+
+/* timeline dots: perfectly centred on the line and on each card header */
+.job:before{display:none}
+.job-head{position:relative}
+.job-head:before{content:"";position:absolute;left:-25px;top:50%;width:16px;height:16px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:var(--bg);border:2px solid var(--a);z-index:1;transition:background .2s,box-shadow .2s}
+.job.open .job-head:before{background:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 25%,transparent)}

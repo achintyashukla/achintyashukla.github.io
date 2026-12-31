@@ -132,7 +132,7 @@
   };
   const detail = $('#detail');
   const nodes = $$('.node');
-  const show = (k) => {
+  const renderDetail = (k) => {
     const [t, d, bullets, tags] = info[k];
     nodes.forEach(n => n.classList.toggle('active', n.dataset.k === k));
     detail.innerHTML = `<h3></h3><p></p><ul></ul><div class="tags"></div>`;
@@ -140,8 +140,32 @@
     bullets.forEach(b => { const li = document.createElement('li'); li.textContent = b; $('ul', detail).append(li); });
     tags.forEach(x => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = x; $('.tags', detail).append(s); });
   };
-  nodes.forEach(n => n.onclick = () => show(n.dataset.k));
-  show('lake');
+  // keep the panel the same height for every node: size it to the tallest content
+  const sizeDetail = () => {
+    const keep = $('.node.active')?.dataset.k || 'lake';
+    detail.style.minHeight = '0px';
+    let max = 0;
+    Object.keys(info).forEach(k => { renderDetail(k); max = Math.max(max, detail.offsetHeight); });
+    detail.style.minHeight = max + 'px';
+    renderDetail(keep);
+  };
+  let swapTimer = 0, current = 'lake';
+  const show = (k) => {
+    if (k === current && detail.dataset.ready) return;
+    current = k; nodes.forEach(n => n.classList.toggle('active', n.dataset.k === k));
+    if (reduced || !detail.dataset.ready) { renderDetail(k); return; }
+    clearTimeout(swapTimer);
+    const out = detail.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(6px)' }], { duration: 140, easing: 'ease-in', fill: 'forwards' });
+    swapTimer = setTimeout(() => {
+      out.cancel(); renderDetail(k);
+      detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      $$('h3,p,li,.tag', detail).forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: Math.min(i * 28, 280), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+    }, 140);
+  };
+  renderDetail('lake'); sizeDetail(); detail.dataset.ready = '1';
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(sizeDetail, 150); });
+  document.fonts && document.fonts.ready.then(sizeDetail);
+  nodes.forEach(n => n.onclick = () => { show(n.dataset.k); $('.arch').classList.add('explored'); });
 
   let firing = false;
   $('#fire').onclick = async () => {
@@ -180,6 +204,71 @@
     $$('.chip').forEach(c => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', c === b); });
     $$('.skill').forEach(s => s.classList.toggle('dim', b.dataset.f !== 'all' && s.dataset.g !== b.dataset.f));
   };
+
+  /* ---------- case-study viewer: zoom from card, one at a time ---------- */
+  const dlg = $('#case'), panel = $('#case-panel'), body = $('#case-body');
+  const cards = $$('.project');
+  let cur = -1, busy = false;
+  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  const fill = i => {
+    const c = cards[i];
+    body.innerHTML = '';
+    const k = document.createElement('p'); k.className = 'kicker'; k.textContent = $('.kicker', c).textContent;
+    const h = document.createElement('h3'); h.id = 'case-title'; h.textContent = $('h3', c).textContent;
+    const r = $('.result', c).cloneNode(true), t = $('.tags', c).cloneNode(true);
+    const d = document.createElement('div'); d.className = 'case-detail'; d.innerHTML = $('.case-content', c).innerHTML;
+    body.append(k, h, r, t, d);
+    $('#case-count').textContent = (i + 1) + ' / ' + cards.length;
+    body.scrollTop = 0;
+  };
+  const flip = (from, to, opts) => {
+    const dx = from.left - to.left, dy = from.top - to.top, sx = from.width / to.width, sy = from.height / to.height;
+    return panel.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})`, opacity: .4, borderRadius: '28px' }, { transform: 'none', opacity: 1, borderRadius: '28px' }], opts);
+  };
+  const openCase = i => {
+    if (busy) return; cur = i; fill(i);
+    dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+    if (reduced) return;
+    busy = true;
+    const from = cards[i].getBoundingClientRect(), to = panel.getBoundingClientRect();
+    dlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    flip(from, to, { duration: 460, easing: ease }).finished.then(() => busy = false, () => busy = false);
+    $$('#case-body > *').forEach((el, n) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 160 + n * 45, easing: ease, fill: 'backwards' }));
+  };
+  const closeCase = async () => {
+    if (busy || !dlg.open) return;
+    const card = cards[cur];
+    if (!reduced) {
+      busy = true;
+      card.scrollIntoView({ block: 'nearest' });
+      const from = panel.getBoundingClientRect(), to = card.getBoundingClientRect();
+      const dx = to.left - from.left, dy = to.top - from.top;
+      dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      await panel.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px,${dy}px) scale(${to.width / from.width},${to.height / from.height})`, opacity: .2 }], { duration: 360, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished.catch(() => {});
+      busy = false;
+    }
+    dlg.getAnimations().forEach(a => a.cancel()); panel.getAnimations().forEach(a => a.cancel());
+    dlg.close();
+  };
+  const step = dir => {
+    if (busy) return; cur = (cur + dir + cards.length) % cards.length;
+    const els = $$('#case-body, .case-count'); 
+    body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-24 * dir}px)` }], { duration: reduced ? 0 : 160, easing: 'ease-in' }).finished.then(() => {
+      fill(cur);
+      body.animate([{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: reduced ? 0 : 260, easing: ease });
+    });
+  };
+  cards.forEach((c, i) => {
+    c.addEventListener('click', e => { if (e.target.closest('a')) return; openCase(i); });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(i); } });
+  });
+  $('#case-back').onclick = closeCase;
+  $('#case-prev').onclick = () => step(-1);
+  $('#case-next').onclick = () => step(1);
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closeCase(); });           // Esc
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeCase(); });            // backdrop
+  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; if (cards[cur]) cards[cur].focus({ preventScroll: true }); });
+  dlg.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
 
   /* ---------- keyboard: arrow keys inside groups, Esc closes menu ---------- */
   const rove = (container, sel) => container.addEventListener('keydown', e => {
