@@ -1,168 +1,374 @@
 <!DOCTYPE html>
-<html>
-<title>Achintya Shukla</title>
-<meta charset="UTF-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Roboto'>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<style>
-html,body,h1,h2,h3,h4,h5,h6 {font-family: "Roboto", sans-serif}
-</style>
-<body class="w3-light-grey">
+<title>Achintya Shukla — Senior Data Engineer</title>
+<meta name="description" content="Senior Data Engineer building cloud data platforms, Medallion lakehouses and real-time streaming pipelines on GCP.">
+<meta property="og:title" content="Achintya Shukla — Senior Data Engineer">
+<meta property="og:description" content="Cloud data platforms, Medallion lakehouses and real-time streaming on GCP.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/achintya.webp">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='32' y='43' font-size='30' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+  // apply saved theme before paint to avoid flash
+  (function(){var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t})();
+</script>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="spotlight" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
 
-<!-- Page Container -->
-<div class="w3-content w3-margin-top" style="max-width:1400px;">
-
-  <!-- The Grid -->
-  <div class="w3-row-padding">
-  
-    <!-- Left Column -->
-    <div class="w3-third">
-    
-      <div class="w3-white w3-text-grey w3-card-4">
-        <div class="w3-display-container">
-          <img src="me.jpg" style="width:100%" alt="Avatar">
-          <div class="w3-display-bottomleft w3-container w3-text-white">
-            <h2>Achintya Shukla</h2>
-          </div>
-        </div>
-        <div class="w3-container">
-          <p><i class="fa fa-briefcase fa-fw w3-margin-right w3-large w3-text-teal"></i>Computer Engineer</p>
-          <p><i class="fa fa-home fa-fw w3-margin-right w3-large w3-text-teal"></i>Jaipur, Rajasthan</p>
-          <p><i class="fa fa-envelope fa-fw w3-margin-right w3-large w3-text-teal"></i>achintyashukla@gmail.com</p>
-          <p><i class="fa fa-phone fa-fw w3-margin-right w3-large w3-text-teal"></i>+91-95888-58714</p>
-          <hr>
-
-          <p class="w3-large"><b><i class="fa fa-asterisk fa-fw w3-margin-right w3-text-teal"></i>Skills</b></p>
-          <p><b>Hadoop Administration </b>(Hortonworks, Cloudera, Ambari Console)</p>
-          <!-- <div class="w3-light-grey w3-round-xlarge w3-small">
-            <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:90%">90%</div>
-          </div> -->
-          <p><b>Cloud Computing </b></p>
-          <!-- <div class="w3-light-grey w3-round-xlarge w3-small">
-            <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:80%">
-              <div class="w3-center w3-text-white">80%</div>
-            </div> 
-          </div> -->
-          <p><b>DevOps </b>(Jenkins, Docker)</p>
-          <!-- <div class="w3-light-grey w3-round-xlarge w3-small">
-            <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:75%">75%</div>
-          </div> -->
-          <p><b>Git / Github </b></p>
-          <!-- <div class="w3-light-grey w3-round-xlarge w3-small">
-            <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:50%">50%</div>
-          </div> -->
-          <p><b>Android </b>(App Dev)</p>
-          <!-- <div class="w3-light-grey w3-round-xlarge w3-small">
-            <div class="w3-container w3-center w3-round-xlarge w3-teal" style="width:75%">75%</div>
-          </div> -->
-          <br>
-
-          <p class="w3-large w3-text-theme"><b><i class="fa fa-asterisk fa-fw w3-margin-right w3-text-teal"></i>Languages</b></p>
-          <p>C/C++</p>
-          <div class="w3-light-grey w3-round-xlarge">
-            <div class="w3-round-xlarge w3-teal" style="height:24px;width:85%"></div>
-          </div>
-          <p>Java</p>
-          <div class="w3-light-grey w3-round-xlarge">
-            <div class="w3-round-xlarge w3-teal" style="height:24px;width:75%"></div>
-          </div>
-          <p>Pyhton</p>
-          <div class="w3-light-grey w3-round-xlarge">
-            <div class="w3-round-xlarge w3-teal" style="height:24px;width:50%"></div>
-          </div>
-          <p>HTML/CSS</p>
-          <div class="w3-light-grey w3-round-xlarge">
-            <div class="w3-round-xlarge w3-teal" style="height:24px;width:65%"></div>
-          </div>
-          <p>SQL</p>
-          <div class="w3-light-grey w3-round-xlarge">
-            <div class="w3-round-xlarge w3-teal" style="height:24px;width:65%"></div>
-          </div>
-          <br>
-        </div>
-      </div><br>
-
-    <!-- End Left Column -->
-    </div>
-
-    <!-- Right Column -->
-    <div class="w3-twothird">
-    
-      <div class="w3-container w3-card w3-white w3-margin-bottom">
-        <h2 class="w3-text-grey w3-padding-16"><i class="fa fa-suitcase fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>Training, Certifications and Projects</h2>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>Projects:</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>Please refer to my Github page!</h6>
-          <p><a style="text-decoration:none" href="https://github.com/achintyashukla"><i class="w3-margin-left w3-text-theme w3-hover-opacity">Github Link</i></a></p>
-          <hr>
-        </div>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>RED HAT CERTIFIED SYSTEM ADMINISTRATOR</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>Jan 16, 2018 - Certificate Number: 180-009-706</h6>
-          <p><a style="text-decoration:none" href="Red_Hat_Certificate_RHCSA-rhel_Achintya_Shukla.pdf"><i class="w3-margin-left w3-text-theme w3-hover-opacity">View Certificate</i></a></p>
-          <hr>
-        </div>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>SUMMER TRAINING: ADHOC NETWORKS, JAIPUR</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>Aug 2017 – Oct 2017 <!--<span class="w3-tag w3-teal w3-round">Current</span> --></h6>
-          <p>Successfully completed training for Hadoop by deploying own Hadoop cluster under the platform of LInux with the power of Python cgi, web front end using HTML5 by integrating Devops automation tool Ansible and Docker.</p>
-          <hr>
-        </div>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>SUMMER TRAINING: ADHOC NETWORKS, JAIPUR</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>June 2017 – Aug 2017</h6>
-          <p>Successfully completed training for Orchestration of your hardware resources by deploying own Cloud under the platform of LInux with the power of Python cgi, web front end using HTML5 by integrating Devops automation tool Ansible and Docker.</p>
-          <hr>
-        </div>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>SUMMER TRAINING: C-DAC ATC NETCOM, JAIPUR</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>May 2016 – July 2016</h6>
-          <p>Successfully completed training for Android Development and programming with the help of tools like Android Studio and Eclipse IDE using JAVA and also completed project “EasyDine” under the same.</p><br>
-        </div>
-      </div>
-
-      <div class="w3-container w3-card w3-white">
-        <h2 class="w3-text-grey w3-padding-16"><i class="fa fa-certificate fa-fw w3-margin-right w3-xxlarge w3-text-teal"></i>Education</h2>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>GRADUATION: ARYA COLLEGE OF ENGINEERING & I.T., KUKAS, JAIPUR</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2013 - 2017</h6>
-          <p>Pursued B.Tech in COMPUTER SCIENCE with an aggregate score of 61.64% and affiliated to RTU(Rajasthan Technical University), Kota, Rajasthan.</p>
-          <hr>
-        </div>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>12th: L. K. SINGHANIA EDUCATION CENTRE, GOTAN, RAJASTHAN</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2012 - 2013</h6>
-          <p>Scored an aggregate of 65.50% in class 12th from CBSE board.</p>
-          <hr>
-        </div>
-        <div class="w3-container">
-          <h5 class="w3-opacity"><b>10th: L. K. SINGHANIA EDUCATION CENTRE, GOTAN, RAJASTHAN</b></h5>
-          <h6 class="w3-text-teal"><i class="fa fa-calendar fa-fw w3-margin-right"></i>2009 - 2010</h6>
-          <p>Scored a CGPA of 9.2 in class 10th from CBSE board.</p><br>
-        </div>
-      </div>
-
-    <!-- End Right Column -->
-    </div>
-    
-  <!-- End Grid -->
+<header class="nav" id="nav">
+  <a href="#home" class="logo" aria-label="Home"><span>AS</span></a>
+  <nav aria-label="Primary">
+    <ul id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="nav-actions">
+    <button class="kbd-btn" id="palette-open" aria-label="Open command palette">Ctrl K</button>
+    <button class="icon-btn" id="theme" aria-label="Toggle theme" title="Toggle theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
-  
-  <!-- End Page Container -->
-</div>
+</header>
 
-<footer class="w3-container w3-teal w3-center w3-margin-top">
-  <p>Find me on social media.</p>
-  <!--<i class="fa fa-facebook-official w3-hover-opacity"></i> -->
-  <a href="https://www.instagram.com/achintyashukla"><i class="fa fa-instagram w3-hover-opacity"></i></a>
-  <!--<i class="fa fa-snapchat w3-hover-opacity"></i> -->
-  <!--<i class="fa fa-pinterest-p w3-hover-opacity"></i> -->
-  <a href="https://twitter.com/achintyashukla2"><i class="fa fa-twitter w3-hover-opacity"￼></i></a>
-  <a href="https://www.linkedin.com/in/achintyashukla"><i class="fa fa-linkedin w3-hover-opacity"></i></a>
-  <p><i class="w3-hover-opacity"><a style="text-decoration:none" href="Resume.pdf">View Resume</a></i></p>
+<main>
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="pulse"></span> Open to new opportunities</p>
+    <h1>Hi, I'm <span class="grad">Achintya Shukla</span>.</h1>
+    <p class="role">I build <span id="typed" class="typed"></span><span class="caret">|</span></p>
+    <p class="lead">Senior Data Engineer with 6+ years architecting high-throughput cloud data platforms, Medallion lakehouses and real-time streaming pipelines on Google Cloud.</p>
+    <p class="diff">What sets me apart: platforms that are fast, cheap to run and boring to operate, backed by numbers like 35% less scan cost and incident detection cut from 48 hours to 1.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">View selected work</a>
+      <a class="btn" href="assets/Achintya_Shukla_Resume.pdf" download>Download résumé</a>
+      <a class="btn ghost" href="#contact">Contact me →</a>
+      <a class="btn ghost" href="https://github.com/achintyashukla" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <ul class="hero-stats">
+      <li><b data-count="12" data-suffix="M+">0</b><span>consumer profiles</span></li>
+      <li><b data-count="45" data-suffix="+">0</b><span>tables, zero SLA breaches</span></li>
+      <li><b data-count="50" data-suffix="GB+">0</b><span>processed per day</span></li>
+    </ul>
+  </div>
+  <figure class="portrait"><div class="ring"><img src="assets/achintya.webp" srcset="assets/achintya-360.webp 360w, assets/achintya.webp 720w" sizes="(max-width:860px) 200px, 340px" width="360" height="360" alt="Portrait of Achintya Shukla" fetchpriority="high"></div></figure>
+  <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="section-head reveal"><span class="idx">01</span><h2>About</h2></div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="big">I design data platforms that are fast, cheap to run and boring to operate — the good kind of boring.</p>
+      <p>I'm employed by <b>Publicis Sapient</b> and work on client projects as a contractor/consultant — I'm not an employee of the clients named here. My current engagement, via Publicis Sapient, is upgrading Apache Airflow and its DAGs for <b>The Home Depot Canada</b>'s DevOps team. Previously, also through Publicis Sapient, I was technical lead on <b>Mondelēz International</b>'s Global Consumer Data Platform (UK, France &amp; India), owning BigQuery, Cloud Composer 2 (Airflow), Dataflow (Apache Beam), Pub/Sub, dbt Core and Terraform. My focus is reliability, FinOps, data quality and privacy-by-design.</p>
+      <p>I began as a full-stack developer (Flutter + FastAPI), which still shapes how I build: data products with clean contracts, tests and observability from day one. I also use AI-assisted tooling such as Claude Code, Antigravity and Cursor — always under strict CI and schema gates.</p>
+    </div>
+    <aside class="card reveal facts">
+      <h3>Quick facts</h3>
+      <dl>
+        <dt>Based in</dt><dd>Gurugram, India · open to relocation</dd>
+        <dt>Current role</dt><dd>Senior Associate, Data Eng. @ Publicis Sapient<br><small>Client-facing contract work; not employed by clients</small></dd>
+        <dt>Education</dt><dd>B.Tech, Computer Engineering</dd>
+        <dt>Certified</dt><dd>Google Data Analytics · RHCSA</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="section">
+  <div class="section-head reveal"><span class="idx">02</span><h2>Impact, in numbers</h2></div>
+  <div class="impact-grid">
+    <article class="card metric reveal" tabindex="0"><b data-count="35" data-suffix="%">0</b><h3>Less BigQuery scan</h3><p>INFORMATION_SCHEMA slot profiling, bounded CDC partition pruning and multi-column clustering.</p></article>
+    <article class="card metric reveal" tabindex="0"><b data-count="30" data-suffix="%">0</b><h3>Lower active storage</h3><p>Cloud Run TTL and retention jobs automate the data lifecycle.</p></article>
+    <article class="card metric reveal" tabindex="0"><b data-count="40" data-suffix="%">0</b><h3>Lower event latency</h3><p>HTTP → Pub/Sub → Dataflow streaming, with sub-minute CRM sync.</p></article>
+    <article class="card metric reveal" tabindex="0"><b data-count="48" data-suffix="h → 1h">0</b><h3>Incident detection</h3><p>Z-score anomaly detection (Z &gt; 2.5) in BigQuery procedural SQL across 45+ tables.</p></article>
+    <article class="card metric reveal" tabindex="0"><b data-count="50" data-suffix="%">0</b><h3>Faster daily runtime</h3><p>Monolithic ETL refactored into modular Python and dbt Core models.</p></article>
+    <article class="card metric reveal" tabindex="0"><b data-count="100" data-suffix="%">0</b><h3>Audit pass rate</h3><p>Async GDPR/DSR erasure across 6 downstream platforms.</p></article>
+  </div>
+
+  <div class="card calc reveal">
+    <h3>BigQuery savings estimator <small>(illustrative)</small></h3>
+    <p class="muted">Drag to see what a 35% scan reduction and 30% storage reduction could mean on your own workload. Uses public on-demand list rates; your contract may differ.</p>
+    <div class="sliders">
+      <label>Monthly TB scanned: <b id="scanv">200</b> TB<input type="range" id="scan" min="10" max="2000" step="10" value="200"></label>
+      <label>Active storage: <b id="storv">100</b> TB<input type="range" id="stor" min="5" max="1000" step="5" value="100"></label>
+    </div>
+    <div class="calc-out">
+      <div><span>Scan cost saved</span><b id="o1">$0</b><em>/ month</em></div>
+      <div><span>Storage cost saved</span><b id="o2">$0</b><em>/ month</em></div>
+      <div class="total"><span>Estimated annual savings</span><b id="o3">$0</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="section">
+  <div class="section-head reveal"><span class="idx">03</span><h2>Selected work</h2></div>
+  <p class="section-sub reveal">Six things I built or am building, each with the problem, my part and the measured result. Open a card for the case study.</p>
+  <div class="work-grid">
+    <article class="card project reveal">
+      <p class="kicker">Now · Publicis Sapient × The Home Depot Canada</p>
+      <h3>Airflow &amp; DAG upgrade</h3>
+      <p class="oneliner">Upgrading Apache Airflow and its DAGs to a newer version, with Claude Code in the loop.</p>
+      <p class="result"><b>In progress</b></p>
+      <div class="tags"><span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">Claude Code</span><span class="tag">CI/CD</span></div>
+      <details class="case">
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Challenge</dt><dd>Bring the Airflow platform and every DAG up to a newer release without breaking scheduled workloads.</dd>
+          <dt>My role</dt><dd>Senior Data Engineer in the DevOps team, responsible for the upgrade end to end.</dd>
+          <dt>Approach</dt><dd>Use Claude Code to analyse, refactor and test DAGs, with strict CI and human review gates on every change.</dd>
+          <dt>Outcome</dt><dd>Underway. Results will be added once the migration lands.</dd>
+        </dl>
+        
+      </details>
+    </article>
+    <article class="card project reveal">
+      <p class="kicker">Publicis Sapient × Mondelēz</p>
+      <h3>GDPR / DSR privacy automation</h3>
+      <p class="oneliner">Async erasure and rectification across 6 downstream platforms.</p>
+      <p class="result"><b>100% audit pass</b></p>
+      <div class="tags"><span class="tag">Python asyncio</span><span class="tag">Cloud Run</span><span class="tag">Pub/Sub</span><span class="tag">BigQuery</span></div>
+      <details class="case">
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Challenge</dt><dd>Honour UK/EU GDPR data-subject requests across BigQuery, OneTrust, ProCampaign, Braze, Lytics and Yellow.ai.</dd>
+          <dt>My role</dt><dd>Engineered the service end to end.</dd>
+          <dt>Approach</dt><dd>A decoupled, state-machine-driven microservice on Cloud Run. Pub/Sub with dynamic ack-deadline extension handles long-running API calls; erasure in BigQuery is partition-aware.</dd>
+          <dt>Outcome</dt><dd>100% automated audit pass rate, zero lost requests and full auditability in BigQuery.</dd>
+        </dl>
+        
+      </details>
+    </article>
+    <article class="card project reveal">
+      <p class="kicker">Publicis Sapient × Mondelēz</p>
+      <h3>Anomaly &amp; data-quality engine</h3>
+      <p class="oneliner">Incident detection cut from 48 hours to hourly across 45+ tables.</p>
+      <p class="result"><b>48h → 1h</b></p>
+      <div class="tags"><span class="tag">BigQuery SQL</span><span class="tag">Composer 2</span><span class="tag">Z-score</span><span class="tag">Grafana</span></div>
+      <details class="case">
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Challenge</dt><dd>Catch broken or missing data across Raw and Harmonized layers before consumers do.</dd>
+          <dt>My role</dt><dd>Authored the reconciliation and anomaly routines and wired them into orchestration.</dd>
+          <dt>Approach</dt><dd>Parameterised BigQuery procedural SQL for cross-layer reconciliation, plus 7-day rolling Z-score outlier detection (Z &gt; 2.5), scheduled hourly from Cloud Composer.</dd>
+          <dt>Outcome</dt><dd>Hourly automated checks across 45+ tables; incident detection down from 48 hours.</dd>
+        </dl>
+        <pre class="code" tabindex="0" aria-label="Illustrative SQL"><code>-- illustrative sketch, not production code
+WITH daily AS (
+  SELECT DATE(ingested_at) AS d, COUNT(*) AS n
+  FROM `proj.raw.events` GROUP BY d
+), scored AS (
+  SELECT d, n,
+    (n - AVG(n) OVER w) / NULLIF(STDDEV(n) OVER w, 0) AS z
+  FROM daily
+  WINDOW w AS (ORDER BY d ROWS BETWEEN 7 PRECEDING AND 1 PRECEDING)
+)
+SELECT * FROM scored WHERE ABS(z) &gt; 2.5;</code></pre>
+      </details>
+    </article>
+    <article class="card project reveal">
+      <p class="kicker">Publicis Sapient × Mondelēz</p>
+      <h3>Real-time CRM activation</h3>
+      <p class="oneliner">Sub-minute Braze sync with no duplicate outreach.</p>
+      <p class="result"><b>40% faster, sub-minute sync</b></p>
+      <div class="tags"><span class="tag">Pub/Sub</span><span class="tag">Dataflow</span><span class="tag">FastAvro</span><span class="tag">Composer 2</span></div>
+      <details class="case">
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Challenge</dt><dd>Get consumer events and profile changes into the CRM fast, without sending anyone the same message twice.</dd>
+          <dt>My role</dt><dd>Designed the streaming pipelines and the braze-sync activation engine.</dd>
+          <dt>Approach</dt><dd>HTTP to Pub/Sub to Dataflow (Apache Beam) for events; a Braze Currents sync on Composer 2 and FastAvro with delta-state tracking, profile renaming, 75-object chunked API batches and replay guards.</dd>
+          <dt>Outcome</dt><dd>End-to-end ingestion latency down 40%, sub-minute campaign sync, duplicate outreach eliminated.</dd>
+        </dl>
+        
+      </details>
+    </article>
+    <article class="card project reveal">
+      <p class="kicker">Publicis Sapient × Mondelēz</p>
+      <h3>BigQuery FinOps &amp; lifecycle</h3>
+      <p class="oneliner">Less scanning, less storage, same SLAs.</p>
+      <p class="result"><b>−35% scan · −30% storage</b></p>
+      <div class="tags"><span class="tag">BigQuery</span><span class="tag">Cloud Run</span><span class="tag">Airflow</span><span class="tag">INFORMATION_SCHEMA</span></div>
+      <details class="case">
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Challenge</dt><dd>Control warehouse cost on a platform of 45+ tables and 12M+ profiles without risking zero-breach SLAs.</dd>
+          <dt>My role</dt><dd>Profiled usage and built the optimisation and clean-up automation.</dd>
+          <dt>Approach</dt><dd>Slot and job profiling from INFORMATION_SCHEMA.JOBS_BY_PROJECT in Airflow, bounded partition pruning on CDC merges, multi-column clustering, and Cloud Run TTL/retention jobs.</dd>
+          <dt>Outcome</dt><dd>35% lower query scan volume and 30% lower active storage in europe-west1.</dd>
+        </dl>
+        
+      </details>
+    </article>
+    <article class="card project reveal">
+      <p class="kicker">Publicis Sapient × Mondelēz</p>
+      <h3>Self-service validation tool</h3>
+      <p class="oneliner">A web app that replaced hours of manual audit work each week.</p>
+      <p class="result"><b>10+ hrs/week saved</b></p>
+      <div class="tags"><span class="tag">Streamlit</span><span class="tag">Cloud Run</span><span class="tag">Storage Read API</span><span class="tag">Docker</span></div>
+      <details class="case">
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Challenge</dt><dd>Media teams audited agency reports (Google Ads, Meta, Amazon DSP) by hand.</dd>
+          <dt>My role</dt><dd>Built the tool and the dashboards, runbooks and standards around it.</dd>
+          <dt>Approach</dt><dd>Streamlit on Cloud Run with 32MB upload guards, BigQuery Storage Read API vectorisation and dynamic SQL comparison with a 1% relative tolerance.</dd>
+          <dt>Outcome</dt><dd>10+ hrs/week of toil removed at 99% precision; Grafana dashboards lifted operational visibility 60%.</dd>
+        </dl>
+        
+      </details>
+    </article>
+  </div>
+  <p class="more reveal">More code and projects on <a href="https://github.com/achintyashukla" target="_blank" rel="noopener">GitHub</a>. Client work is shown without proprietary code.</p>
+</section>
+
+<!-- PIPELINE -->
+<section id="pipeline" class="section">
+  <div class="section-head reveal"><span class="idx">04</span><h2>Platform architecture</h2></div>
+  <p class="section-sub reveal">An interactive view of the kind of platform I run. Click any node to see what I built there, or send an event through the pipeline.</p>
+  <div class="arch card reveal">
+    <div class="arch-toolbar">
+      <button class="btn small primary" id="fire"><svg class="ico sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Send an event</button>
+      <span class="muted" id="fire-status">Idle</span>
+    </div>
+    <div class="flow" id="flow" role="list">
+      <button class="node" role="listitem" data-k="src"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i><b>Sources</b><small>HTTP · Airbyte · Fivetran</small></button>
+      <span class="edge"></span>
+      <button class="node" role="listitem" data-k="ingest"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></i><b>Pub/Sub</b><small>Ingest</small></button>
+      <span class="edge"></span>
+      <button class="node" role="listitem" data-k="stream"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg></i><b>Dataflow</b><small>Apache Beam</small></button>
+      <span class="edge"></span>
+      <button class="node" role="listitem" data-k="lake"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></i><b>BigQuery</b><small>Bronze · Silver · Gold</small></button>
+      <span class="edge"></span>
+      <button class="node" role="listitem" data-k="serve"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></i><b>Activation</b><small>Braze · APIs · BI</small></button>
+    </div>
+    <div class="flow lower">
+      <button class="node wide" data-k="orch"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></i><b>Cloud Composer 2</b><small>Airflow orchestration</small></button>
+      <button class="node wide" data-k="dq"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></i><b>Quality &amp; Observability</b><small>Contracts · Z-score · Grafana</small></button>
+      <button class="node wide" data-k="priv"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></i><b>Privacy &amp; Governance</b><small>GDPR / DSR · PII masking</small></button>
+      <button class="node wide" data-k="iac"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg></i><b>IaC &amp; CI/CD</b><small>Terraform · GitLab · Actions</small></button>
+    </div>
+    <div class="detail" id="detail" aria-live="polite">
+      <h3>Select a component</h3>
+      <p>Each node explains what I owned and the measurable outcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="section-head reveal"><span class="idx">05</span><h2>Experience</h2></div>
+  <div class="timeline">
+    <article class="job reveal open">
+      <button class="job-head" aria-expanded="true">
+        <div><h3>Senior Associate, Data Engineering</h3><p>Publicis Sapient · Gurugram (Remote)</p><span class="client">Now: The Home Depot Canada (DevOps team) · Previously: Mondelēz International</span></div>
+        <time>Apr 2025 – Present</time><span class="chev"></span>
+      </button>
+      <div class="job-body"><ul>
+        <li><b>Now: Airflow &amp; DAG upgrade — The Home Depot Canada.</b> As Senior Data Engineer in the DevOps team, I am responsible for upgrading Apache Airflow and its DAGs to a newer version, using Claude Code to analyse, refactor and test DAGs under CI and review gates.</li>
+        <li><b>Previously — Mondelēz International: Global Medallion Lakehouse (UK, France &amp; India).</b> Technical lead maintaining zero SLA breaches across 45+ tables and 12M+ consumer profiles; BigQuery pipelines, Composer 2 DAGs and FastAPI identity-resolution services (mondelezId) with zero collisions.</li>
+        <li><b>Real-time streaming &amp; CRM activation.</b> Cut event latency 40% via HTTP → Pub/Sub → Dataflow; sub-minute Braze sync with FastAvro, delta-state tracking, chunked batching and replay guards.</li>
+        <li><b>BigQuery FinOps &amp; lifecycle.</b> 35% less scan volume and 30% less active storage through slot profiling, partition pruning, clustering and Cloud Run TTL jobs.</li>
+        <li><b>Data quality &amp; observability.</b> Incident detection from 48h to hourly; 100% Cadbury UK DTC accuracy via completeness contracts and quarantine; 10+ hrs/week saved by a Storage Read API validation app; 60% more visibility with Grafana.</li>
+        <li><b>Privacy automation (GDPR / DSR).</b> 100% automated audit pass across BigQuery, OneTrust, ProCampaign, Braze, Lytics and Yellow.ai using asyncio, Pub/Sub and Cloud Run.</li>
+        <li><b>AI-assisted engineering.</b> Antigravity and Claude Code for planning, development, tests and debugging under strict CI and schema gates.</li>
+      </ul></div>
+    </article>
+    <article class="job reveal">
+      <button class="job-head" aria-expanded="false">
+        <div><h3>Data Engineer</h3><p>Deqode Solutions · Indore</p></div>
+        <time>Oct 2021 – Apr 2025</time><span class="chev"></span>
+      </button>
+      <div class="job-body"><ul>
+        <li><b>High-throughput ETL (50GB+/day, 99.9% uptime).</b> Streaming, batch and ELT pipelines on Python, Beam/Dataflow, Airbyte, Fivetran and BigQuery with checkpointing and fault-tolerant retries.</li>
+        <li><b>Compute &amp; DataOps.</b> 50% shorter daily runtime via modular Python and dbt Core; 30% faster rollouts with GCP Terraform and pytest/SQLFluff CI/CD gates.</li>
+        <li><b>Contracts, telemetry &amp; security.</b> 10% better dataset accuracy via schema contracts; 40% lower MTTR with Prometheus/Grafana; 100% PII audit compliance via field-level tokenization and dynamic masking.</li>
+        <li><b>AI-accelerated engineering.</b> Cursor alongside automated CI test suites.</li>
+      </ul></div>
+    </article>
+    <article class="job reveal">
+      <button class="job-head" aria-expanded="false">
+        <div><h3>Flutter Developer / Software Engineer (Full Stack)</h3><p>Toppersnotes · Jaipur</p></div>
+        <time>Jul 2020 – Aug 2021</time><span class="chev"></span>
+      </button>
+      <div class="job-body"><ul>
+        <li><b>Full-stack &amp; cross-platform.</b> Flutter mobile UI on FastAPI REST + SQL; 10% more engagement and 25% lower API latency (async refactor, SQLAlchemy pooling, composite indexes).</li>
+        <li><b>Deployment &amp; auth.</b> 30% shorter release cycles through Python CI deploy scripts; OAuth2/JWT role-based access.</li>
+      </ul></div>
+    </article>
+  </div>
+  <div class="edu reveal">
+    <div class="card"><h3>Education</h3><p><b>B.Tech, Computer Engineering</b><br>Arya College of Engineering &amp; I.T., RTU Jaipur · 2013 – 2017</p></div>
+    <div class="card"><h3>Certifications</h3><p><b>Google Data Analytics Professional Certificate</b><br><b>Red Hat Certified System Administrator (RHCSA)</b></p></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="section-head reveal"><span class="idx">06</span><h2>Toolbox</h2></div>
+  <div class="chips-filter reveal" id="filters" role="group" aria-label="Filter skills by category">
+    <button class="chip active" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="gcp" aria-pressed="false">GCP &amp; Architecture</button>
+    <button class="chip" data-f="eng" aria-pressed="false">Languages &amp; Pipelines</button>
+    <button class="chip" data-f="ops" aria-pressed="false">DevOps &amp; Quality</button>
+    <button class="chip" data-f="ai" aria-pressed="false">AI-assisted</button>
+  </div>
+  <div class="skill-cloud" id="cloud"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="section-head reveal"><span class="idx">07</span><h2>Let's talk</h2></div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="big">Have a data platform to build, scale or de-risk? I'd love to hear about it.</p>
+      <ul class="links">
+        <li><a href="mailto:achintyashukla@gmail.com">achintyashukla@gmail.com</a></li>
+        <li><a href="https://linkedin.com/in/achintyashukla" target="_blank" rel="noopener">linkedin.com/in/achintyashukla</a></li>
+        <li><a href="https://github.com/achintyashukla" target="_blank" rel="noopener">github.com/achintyashukla</a></li>
+      </ul>
+    </div>
+    <form class="card reveal" id="form">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="msg" rows="4" required></textarea></label>
+      <button class="btn primary" type="submit">Compose email</button>
+      <p class="muted small">Opens your email app with the message pre-filled — nothing is stored on this site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>© <span id="yr"></span> Achintya Shukla · Built with plain HTML, CSS &amp; JS</p>
+  <button class="link" id="top">Back to top ↑</button>
 </footer>
 
+<!-- Command palette -->
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="pq" placeholder="Jump to… (type to filter)" autocomplete="off" aria-label="Search commands">
+    <ul id="plist" role="listbox" aria-label="Commands"></ul>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
 </body>
 </html>
