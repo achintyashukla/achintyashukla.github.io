@@ -165,12 +165,15 @@
   renderDetail('lake'); sizeDetail(); detail.dataset.ready = '1';
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(sizeDetail, 150); });
   document.fonts && document.fonts.ready.then(sizeDetail);
-  nodes.forEach(n => n.onclick = () => { show(n.dataset.k); $('.arch').classList.add('explored'); });
+  const phone = matchMedia('(max-width:860px)');
+  const reveal = el => { const r = el.getBoundingClientRect(); if (r.top < 130 || r.bottom > innerHeight - 10) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); };
+  nodes.forEach(n => n.onclick = () => { show(n.dataset.k); $('.arch').classList.add('explored'); if (phone.matches) setTimeout(() => reveal(detail), 60); });
 
   let firing = false;
   $('#fire').onclick = async () => {
     if (firing) return; firing = true;
     const seq = $$('#flow > *'); const st = $('#fire-status');
+    if (matchMedia('(max-width:860px)').matches) { const f = $('#flow').getBoundingClientRect(); if (f.top < 140 || f.bottom > innerHeight) $('#flow').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); }
     const msgs = ['Event received over HTTP', 'Published to Pub/Sub', 'Transformed in Dataflow', 'Landed in BigQuery (Bronze → Gold)', 'Synced to downstream CRM in <1 min'];
     seq.forEach(x => x.classList.remove('lit'));
     for (let i = 0; i < seq.length; i++) {
@@ -203,6 +206,7 @@
     const b = e.target.closest('.chip'); if (!b) return;
     $$('.chip').forEach(c => { c.classList.toggle('active', c === b); c.setAttribute('aria-pressed', c === b); });
     $$('.skill').forEach(s => s.classList.toggle('dim', b.dataset.f !== 'all' && s.dataset.g !== b.dataset.f));
+    if (matchMedia('(max-width:860px)').matches) { const first = $('.skill:not(.dim)'); if (first) { const r = first.getBoundingClientRect(); if (r.top > innerHeight - 80 || r.top < 120) first.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } }
   };
 
   /* ---------- case-study viewer: zoom from card, one at a time ---------- */
