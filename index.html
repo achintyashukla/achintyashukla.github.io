@@ -34,6 +34,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#impact">Impact</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#pipeline">Pipeline</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -125,7 +126,7 @@
 <!-- WORK -->
 <section id="work" class="section">
   <div class="section-head reveal"><span class="idx">03</span><h2>Selected work</h2></div>
-  <p class="section-sub reveal">Seven projects, described by industry rather than client name. Each case study reads Problem, Approach, Result. Select a card to open it.</p>
+  <p class="section-sub reveal">Six projects, described by industry rather than client name. Each case study reads Problem, Approach, Result. Select a card to open it.</p>
   <div class="work-grid">
     <article class="card project reveal" tabindex="0" role="button" aria-haspopup="dialog">
       <p class="kicker">Global FMCG client</p>
@@ -181,23 +182,32 @@
       <div class="case-content" hidden><dl><dt>Approach</dt><dd>dbt Core models and Beam tuning for the pipelines, with Terraform and CI/CD for deployments.</dd><dt>Result</dt><dd>50GB+ a day at 99.9% uptime, daily runtime halved.</dd></dl></div>
       <p class="open-hint" aria-hidden="true"><span>Read the case study</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
     </article>
+  </div>
+  <p class="more reveal">Client work is shown without proprietary code.</p>
+</section>
+
+<!-- PERSONAL PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-head reveal"><span class="idx">04</span><h2>Personal projects</h2></div>
+  <p class="section-sub reveal">Things I build on my own time, with the code public. Select a card to open it.</p>
+  <div class="work-grid">
     <article class="card project reveal" tabindex="0" role="button" aria-haspopup="dialog">
-      <p class="kicker">Open source</p>
+      <p class="kicker">Personal project · open source</p>
       <h3>data-sentinel</h3>
       <p class="oneliner">An AI incident investigator for data pipelines.</p>
-      <p class="result"><b>Open source · MIT</b></p>
+      <p class="result"><b>Open source · MIT licence</b></p>
       <div class="tags"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">Claude API</span><span class="tag">pytest</span></div>
       <div class="case-content" hidden><dl><dt>Approach</dt><dd>Statistical checks flag data-quality anomalies; a Claude agent with guarded, read-only SQL tools investigates the root cause and files a structured report.</dd><dt>Result</dt><dd>Measured against injected faults with an offline baseline and an eval harness; 38 tests.</dd></dl>
         <p class="case-link"><a href="https://github.com/achintyashukla/data-sentinel" target="_blank" rel="noopener">View the repository on GitHub ↗</a></p></div>
       <p class="open-hint" aria-hidden="true"><span>Read the case study</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
     </article>
   </div>
-  <p class="more reveal">More code on <a href="https://github.com/achintyashukla" target="_blank" rel="noopener">GitHub</a>. Client work is shown without proprietary code.</p>
+  <p class="more reveal">More code on <a href="https://github.com/achintyashukla" target="_blank" rel="noopener">GitHub</a>.</p>
 </section>
 
 <!-- PIPELINE -->
 <section id="pipeline" class="section">
-  <div class="section-head reveal"><span class="idx">04</span><h2>Platform architecture</h2></div>
+  <div class="section-head reveal"><span class="idx">05</span><h2>Platform architecture</h2></div>
   <p class="section-sub reveal">An interactive view of the kind of platform I work on. Click any node to see what I built there, or send an event through the pipeline.</p>
   <div class="arch card reveal">
     <div class="arch-toolbar">
@@ -231,7 +241,7 @@
 
 <!-- EXPERIENCE -->
 <section id="experience" class="section">
-  <div class="section-head reveal"><span class="idx">05</span><h2>Experience</h2></div>
+  <div class="section-head reveal"><span class="idx">06</span><h2>Experience</h2></div>
   <div class="timeline">
     <article class="job reveal open">
       <button class="job-head" aria-expanded="true">
@@ -284,7 +294,7 @@
 
 <!-- SKILLS -->
 <section id="skills" class="section">
-  <div class="section-head reveal"><span class="idx">06</span><h2>Toolbox</h2></div>
+  <div class="section-head reveal"><span class="idx">07</span><h2>Toolbox</h2></div>
   <div class="chips-filter reveal" id="filters" role="group" aria-label="Filter skills by category">
     <button class="chip active" data-f="all" aria-pressed="true">All</button>
     <button class="chip" data-f="gcp" aria-pressed="false">GCP &amp; Architecture</button>
@@ -297,7 +307,7 @@
 
 <!-- CONTACT -->
 <section id="contact" class="section contact">
-  <div class="section-head reveal"><span class="idx">07</span><h2>Let's talk</h2></div>
+  <div class="section-head reveal"><span class="idx">08</span><h2>Let's talk</h2></div>
   <div class="contact-grid">
     <div class="reveal">
       <p class="big">Have a data platform to build, scale or de-risk? I'd love to hear about it.</p>
